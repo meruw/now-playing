@@ -1,0 +1,18 @@
+[package]
+name = "now-playing"
+version = "0.1.0"
+edition = "2024"
+description = "Tells a page which song Spotify or SoundCloud is playing on this PC"
+license = "MIT"
+publish = false
+
+[dependencies.windows]
+version = "0.62"
+features = ["Foundation", "Foundation_Collections", "Media_Control", "Win32_Foundation", "Win32_Networking_WinHttp", "Win32_Security_Credentials", "Win32_System_Threading"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "now playing: soundcloud",
+  "version": "1.0",
+  "description": "Lets the program of now-playing tell SoundCloud apart from the other tabs.",
+  "content_scripts": [{ "matches": ["https://soundcloud.com/*"], "js": ["mark.js"], "run_at": "document_start", "world": "MAIN" }]
+}

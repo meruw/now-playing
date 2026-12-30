@@ -1,0 +1,19 @@
+name = "now-playing"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# the only page that may read it
+[vars]
+SITE = "https://meruw.dev"
+
+[[durable_objects.bindings]]
+name = "BOX"
+class_name = "Box"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Box"]
+
+# KEY is a secret: `wrangler secret put KEY`. It never goes in this file.
